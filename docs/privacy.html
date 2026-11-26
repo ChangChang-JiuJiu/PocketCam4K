@@ -10,7 +10,9 @@
     :root {
       --bg: #070709;
       --surface: #121217;
+      --surface-elevated: #18181e;
       --border: rgba(217, 184, 130, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --gold: #d9b882;
       --gold-bright: #f3d7a2;
       --text: #f5f5f7;
@@ -18,24 +20,25 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Geeza Pro", "Tahoma", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.75;
       padding: 0 20px 64px;
     }
-    body[data-lang="en"] [data-zh] { display: none !important; }
-    body[data-lang="zh"] [data-en] { display: none !important; }
+    body[data-lang="en"] [data-zh], body[data-lang="en"] [data-ar] { display: none !important; }
+    body[data-lang="zh"] [data-en], body[data-lang="zh"] [data-ar] { display: none !important; }
+    body[data-lang="ar"] [data-en], body[data-lang="ar"] [data-zh] { display: none !important; }
 
     .topbar {
       max-width: 820px;
-      margin: 0 auto;
+      margin: 0 auto 36px;
       padding: 20px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 36px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .back-link {
       display: inline-flex;
@@ -46,29 +49,42 @@
       font-weight: 700;
     }
     .back-link img { width: 30px; height: 30px; border-radius: 7px; }
-    .lang-btn {
-      background: var(--surface);
-      color: var(--gold-bright);
-      border: 1px solid var(--border);
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 3px;
+      gap: 2px;
+      direction: ltr;
+    }
+    .lang-opt {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
+    .lang-opt.active {
+      background: rgba(217, 184, 130, 0.22);
+      color: var(--gold-bright);
+    }
     main { max-width: 820px; margin: 0 auto; }
-    h1 { font-size: 32px; margin-bottom: 6px; color: var(--gold-bright); }
+    h1 { font-size: 30px; margin-bottom: 6px; color: var(--gold-bright); }
     .updated { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
     .card {
       background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 26px;
       margin-bottom: 20px;
     }
     h2 { font-size: 19px; color: var(--gold); margin-bottom: 10px; }
     p, li { color: #dcdce2; font-size: 15px; }
-    ul { padding-left: 20px; display: grid; gap: 10px; }
+    ul { padding-inline-start: 20px; display: grid; gap: 10px; }
     a { color: var(--gold-bright); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
@@ -80,48 +96,64 @@
       <img src="./assets/icon.png" alt="Glimmer 4K" />
       <span data-en>← Back to Glimmer 4K</span>
       <span data-zh>← 返回微光 4K 首页</span>
+      <span data-ar>→ العودة إلى صفحة Glimmer 4K</span>
     </a>
-    <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+    <div class="lang-group" role="group" aria-label="Language Switcher">
+      <button class="lang-opt" data-set-lang="en" type="button">EN</button>
+      <button class="lang-opt" data-set-lang="zh" type="button">中文</button>
+      <button class="lang-opt" data-set-lang="ar" type="button">العربية</button>
+    </div>
   </div>
 
   <main>
     <h1 data-en>Glimmer 4K Privacy Policy</h1>
     <h1 data-zh>微光 4K (Glimmer 4K) 隐私政策</h1>
+    <h1 data-ar>سياسة الخصوصية لتطبيق Glimmer 4K</h1>
     <p class="updated">
       <span data-en>Last Updated: November 2026</span>
       <span data-zh>最后更新日期：2026 年 11 月</span>
+      <span data-ar>آخر تحديث: نوفمبر 2026</span>
     </p>
 
     <div class="card">
       <h2 data-en>1. Core Privacy Commitment: 100% On-Device, Zero Cloud Uploads</h2>
       <h2 data-zh>1. 核心隐私承诺：100% 本地存储，零云端上传</h2>
+      <h2 data-ar>1. الالتزام الأساسي بالخصوصية: تخزين محلي 100% بدون رفع سحابي</h2>
       <p data-en>
         Glimmer 4K ("we", "our", or "the App") is built from the ground up with an offline-first architecture. <strong>We do NOT collect, transmit, store, sell, or share any personal data, recorded videos, audio recordings, passcodes, or browsing history with any server or third party.</strong> All videos you record remain 100% locally inside your iPhone's isolated app sandbox (with automatic iCloud backup exclusion enabled for your private vault folders).
       </p>
       <p data-zh>
         「微光 4K (Glimmer 4K)」采用纯离线隐私优先架构设计。我们在此郑重承诺：<strong>本应用无任何后台服务器或第三方追踪 SDK，绝不会收集、存储、上传或向任何第三方共享您的任何个人身份信息、拍摄的视频、录音、密码或网页浏览记录。</strong>您录制的所有音视频文件均 100% 存储在您 iPhone 本地的独立应用沙盒中（并默认排除自动云端备份），完全由您本人掌控。
       </p>
+      <p data-ar>
+        صُمم تطبيق Glimmer 4K بهندسة محلية بالكامل بدون إنترنت. <strong>نحن لا نجمع أو ننقل أو نخزن أو نشارك أي بيانات شخصية أو مقاطع فيديو أو تسجيلات صوتية أو رموز مرور أو سجل تصفح مع أي خادم أو طرف ثالث.</strong> تبقى جميع الفيديوهات المسجلة محلياً 100% داخل المساحة المعزولة للتطبيق على جهاز iPhone الخاص بك (مع استبعادها تلقائياً من النسخ الاحتياطي السحابي).
+      </p>
     </div>
 
     <div class="card">
       <h2 data-en>2. Device Permissions Transparency</h2>
       <h2 data-zh>2. 设备权限使用说明</h2>
+      <h2 data-ar>2. شفافية أذونات الجهاز</h2>
       <ul>
         <li>
           <span data-en><strong>Camera:</strong> Used strictly on-device to capture 4K / 1080p video when initiated by you.</span>
           <span data-zh><strong>相机权限 (Camera)：</strong>仅在您主动发起录制时用于在本地采集 4K / 1080p 视频画面。</span>
+          <span data-ar><strong>الكاميرا (Camera):</strong> تُستخدم محلياً فقط لتسجيل الفيديو بدقة 4K / 1080p عندما تبدأ التسجيل بنفسك.</span>
         </li>
         <li>
           <span data-en><strong>Microphone:</strong> Used strictly on-device to record audio alongside your videos.</span>
           <span data-zh><strong>麦克风权限 (Microphone)：</strong>仅用于在录制视频时同步采集现场声音。</span>
+          <span data-ar><strong>الميكروفون (Microphone):</strong> يُستخدم محلياً فقط لتسجيل الصوت المصاحب للفيديو.</span>
         </li>
         <li>
           <span data-en><strong>Photo Library (Add-Only):</strong> Requested only when you explicitly tap "Save" to export a clip from your in-app Vault to your iOS Photos library.</span>
           <span data-zh><strong>相册写入权限 (Photo Library Add-Only)：</strong>仅当您主动点击「存相册」按钮时，用于将您选中的视频导出至系统相册，本应用无法读取您系统相册中的其他照片。</span>
+          <span data-ar><strong>مكتبة الصور (إضافة فقط):</strong> يُطلب الإذن فقط عند الضغط على «حفظ» لتصدير مقطع فيديو من ألبوم التطبيق إلى تطبيق الصور في iOS.</span>
         </li>
         <li>
           <span data-en><strong>Face ID / Touch ID:</strong> Verified locally by iOS via Apple's LocalAuthentication framework solely to unlock your in-app Album. Biometric data never leaves iOS Secure Enclave and is never accessible to the App.</span>
           <span data-zh><strong>面容 ID / 触控 ID (Face ID)：</strong>仅调用苹果原生 LocalAuthentication 框架在手机安全隔区本地完成身份核验以解锁相册，应用无法读取任何生物特征信息。</span>
+          <span data-ar><strong>بصمة الوجه (Face ID):</strong> يتم التحقق محلياً عبر نظام iOS فقط لفتح الألبوم الخاص بك، ولا يمكن للتطبيق الوصول إلى بياناتك الحيوية مطلقاً.</span>
         </li>
       </ul>
     </div>
@@ -129,22 +161,30 @@
     <div class="card">
       <h2 data-en>3. In-App Purchases &amp; Subscriptions</h2>
       <h2 data-zh>3. 应用内购买与订阅服务</h2>
+      <h2 data-ar>3. المشتريات والاشتراكات داخل التطبيق</h2>
       <p data-en>
         Optional Glimmer Pro subscriptions and lifetime unlocks are processed directly and securely by Apple via StoreKit 2. We never receive or store your credit card or Apple Pay billing details. Use of Glimmer 4K is also governed by the standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Licensed Application End User License Agreement (EULA)</a>.
       </p>
       <p data-zh>
         Glimmer Pro 订阅与终身买断交易全部通过苹果官方 StoreKit 2 接口安全结算，我们不会接触或存储您的任何支付卡号或账单信息。使用本应用同时适用苹果官方标准最终用户许可协议（<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>）。
       </p>
+      <p data-ar>
+        تتم معالجة اشتراكات Glimmer Pro والشراء مدى الحياة مباشرة وبأمان بواسطة Apple عبر إطار StoreKit 2، ولا نستلم أو نخزن أي بيانات دفع خاصة بك. يخضع استخدام التطبيق أيضاً <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">لاتفاقية ترخيص المستخدم النهائي القياسية من Apple (EULA)</a>.
+      </p>
     </div>
 
     <div class="card">
       <h2 data-en>4. Contact &amp; Support</h2>
       <h2 data-zh>4. 联系我们</h2>
+      <h2 data-ar>4. التواصل والدعم الفني</h2>
       <p data-en>
         If you have any questions regarding privacy or app support, please visit our <a href="./index.html#support">Support Center</a> or submit an inquiry via <a href="https://github.com/ChangChang-JiuJiu/PocketCam4K/issues" target="_blank" rel="noopener">GitHub Issues</a>.
       </p>
       <p data-zh>
         如您对本隐私政策或产品使用有任何疑问，请访问 <a href="./index.html#support">官方支持中心</a> 或通过 <a href="https://github.com/ChangChang-JiuJiu/PocketCam4K/issues" target="_blank" rel="noopener">GitHub Issues</a> 与我们联系。
+      </p>
+      <p data-ar>
+        لأي استفسارات حول الخصوصية أو الدعم الفني، يرجى زيارة <a href="./index.html#support">مركز الدعم</a> أو فتح تذكرة عبر <a href="https://github.com/ChangChang-JiuJiu/PocketCam4K/issues" target="_blank" rel="noopener">GitHub Issues</a>.
       </p>
     </div>
   </main>
@@ -154,17 +194,27 @@
   <script>
     (function () {
       const saved = localStorage.getItem("glimmer_lang");
-      const sysZh = (navigator.language || "").toLowerCase().startsWith("zh");
-      const initial = saved || (sysZh ? "zh" : "en");
+      const navLang = (navigator.language || "").toLowerCase();
+      const autoLang = navLang.startsWith("ar") ? "ar" : (navLang.startsWith("zh") ? "zh" : "en");
+      const initial = (saved === "en" || saved === "zh" || saved === "ar") ? saved : autoLang;
+      const buttons = document.querySelectorAll("[data-set-lang]");
+
       function applyLang(lang) {
         document.body.setAttribute("data-lang", lang);
-        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : (lang === "ar" ? "ar" : "en");
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        buttons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
       }
+
       applyLang(initial);
-      document.getElementById("langToggle").addEventListener("click", function () {
-        const next = document.body.getAttribute("data-lang") === "en" ? "zh" : "en";
-        localStorage.setItem("glimmer_lang", next);
-        applyLang(next);
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const next = btn.getAttribute("data-set-lang");
+          localStorage.setItem("glimmer_lang", next);
+          applyLang(next);
+        });
       });
     })();
   </script>
