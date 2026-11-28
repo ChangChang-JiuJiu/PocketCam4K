@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://changchang-jiujiu.github.io/PocketCam4K/sitemap.xml
